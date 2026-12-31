@@ -196,22 +196,24 @@ def _hidden_display() -> Check:
 
 def _browser() -> Check:
     try:
-        from playwright.sync_api import sync_playwright  # noqa: F401
+        from playwright.sync_api import sync_playwright
     except Exception:
         return Check("browser engine", MISSING, "playwright not installed",
                      fix=_pip("playwright"), auto=True)
-    roots = [Path.home() / ".cache/ms-playwright",
-             Path.home() / "Library/Caches/ms-playwright",
-             Path(os.environ.get("LOCALAPPDATA", "")) / "ms-playwright"]
-    for r in roots:
-        try:
-            if r.exists() and any(r.iterdir()):
-                return Check("browser engine", OK, str(r))
-        except Exception:
-            continue
-    return Check("browser engine", MISSING, "no downloaded browser found",
-                 fix=f"{sys.executable} -m playwright install chromium",
-                 auto=True)
+    # Each Playwright release wants a specific Chromium revision. A leftover
+    # build from another version sitting in the cache is not this engine.
+    install = f"{sys.executable} -m playwright install chromium"
+    try:
+        with sync_playwright() as p:
+            exe = Path(p.chromium.executable_path)
+    except Exception as e:
+        return Check("browser engine", MISSING, str(e)[:70],
+                     fix=install, auto=True)
+    if exe.is_file():
+        return Check("browser engine", OK, str(exe))
+    return Check("browser engine", MISSING,
+                 f"this Playwright needs {exe}",
+                 fix=install, auto=True)
 
 
 def _api_key() -> Check:

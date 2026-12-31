@@ -23,10 +23,24 @@ class FixtureBrowser:
         return fn(self.page)
 
 
+def _chromium_build_missing(exc: BaseException) -> bool:
+    text = str(exc)
+    return ("Executable doesn't exist" in text
+            or "Please run the following command" in text)
+
+
 @pytest.fixture(scope="module")
 def page():
     with playwright.sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        try:
+            browser = p.chromium.launch(headless=True)
+        except Exception as exc:
+            if _chromium_build_missing(exc):
+                pytest.skip(
+                    "Playwright Chromium matching this package is not installed. "
+                    f"Run: {sys.executable} -m playwright install chromium"
+                )
+            raise
         yield browser.new_page()
         browser.close()
 

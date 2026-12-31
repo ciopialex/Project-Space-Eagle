@@ -98,7 +98,7 @@ doesn't erase your setup.
 
 Beta. Linux is tested on real hardware. macOS and Windows install and start in
 automated tests on clean machines, and have had little real-world use, so expect
-rough edges there. Please [report bugs](../../issues) with the output of
+rough edges there. Please [report bugs](https://github.com/ciopialex/Project-Space-Eagle/issues) with the output of
 `eagle --doctor`.
 
 ## Contributing, security, license

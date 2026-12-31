@@ -7,7 +7,7 @@ pillow
 requests
 beautifulsoup4
 ddgs
-playwright
+playwright==1.61.0   # browser builds are tied to this version; constraints.txt pins the same
 pyautogui
 pyperclip
 pygetwindow
