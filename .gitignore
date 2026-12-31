@@ -163,3 +163,9 @@ eagle.log
 
 # Local, uncommitted instructions and notes for whoever works here.
 CLAUDE.local.md
+
+# Proprietary Aethelark font. The owner keeps a local copy in these two
+# folders; it must never be committed. Any Aethelark* file in either place
+# is covered, not only the Regular face the UI currently loads.
+assets/fonts/Aethelark*
+dashboard/static/fonts/Aethelark*
